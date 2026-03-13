@@ -1,0 +1,114 @@
+<div class="admin-container">
+  <h1>Admin Dashboard</h1>
+
+  <div class="tabs">
+    <button [class.active]="activeTab === 'menu'" (click)="activeTab = 'menu'">Menu Management</button>
+    <button [class.active]="activeTab === 'orders'" (click)="activeTab = 'orders'">Order Management</button>
+  </div>
+
+  <!-- Menu Management Tab -->
+  @if (activeTab === 'menu') {
+  <div class="content-section">
+    <div class="header-actions">
+      <h2>Menu Items</h2>
+    </div>
+
+    <!-- Add Item Form -->
+    <div class="add-item-form card">
+      <h4>Add New Menu Item</h4>
+      <form class="inline-form" (ngSubmit)="addMenuItem()">
+        <div class="form-group">
+          <label>Item Name</label>
+          <input type="text" class="form-control" name="name" [(ngModel)]="newItem.name" placeholder="e.g. Classic Burger">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" class="form-control" name="category" [(ngModel)]="newItem.category" placeholder="e.g. Mains">
+        </div>
+        <div class="form-group">
+          <label>Price</label>
+          <input type="number" class="form-control" name="price" [(ngModel)]="newItem.price" placeholder="0.00">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="!newItem.name || !newItem.category || !newItem.price">
+            Add Item
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="table-responsive" *ngIf="menuItems$ | async as menuItems">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of menuItems; track item.id) {
+          <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.price | currency }}</td>
+            <td>
+              <button class="btn-delete" (click)="deleteMenuItem(item.id!)">Delete</button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  }
+
+  <!-- Order Management Tab -->
+  @if (activeTab === 'orders') {
+  <div class="content-section">
+    <h2>Recent Orders</h2>
+
+    <div class="table-responsive" *ngIf="orders$ | async as orders">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of orders; track order.id) {
+          <tr>
+            <td>#{{ order.id }}</td>
+            <td>{{ order.customer?.name || 'Unknown' }}</td>
+            <td>{{ order.orderDate | date:'short' }}</td>
+            <td>{{ order.totalAmount | currency }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="order.status?.toLowerCase()">
+                {{ order.status }}
+              </span>
+            </td>
+            <td>
+              <select #statusSelect (change)="updateOrderStatus(order.id!, statusSelect.value)" [value]="order.status">
+                <option value="Pending">Pending</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Ready">Ready</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  }
+</div>

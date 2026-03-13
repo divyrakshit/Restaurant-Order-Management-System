@@ -1,0 +1,13 @@
+{
+  "folders": [
+    {
+      "path": "frontend",
+      "name": "Angular Frontend"
+    },
+    {
+      "path": "backend",
+      "name": "C# REST API"
+    }
+  ],
+  "settings": {}
+}

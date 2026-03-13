@@ -1,0 +1,11 @@
+# Node
+node_modules/
+dist/
+.angular/
+
+# .NET
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo

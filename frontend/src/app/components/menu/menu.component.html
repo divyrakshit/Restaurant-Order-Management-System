@@ -1,0 +1,26 @@
+<div class="menu-container">
+  <div class="header" *ngIf="menuItems$ | async as items">
+    <h1>Our Menu</h1>
+    <p>Discover our delicious offerings.</p>
+    <p id="debug-length">Total Items Loaded: {{ items.length }}</p>
+  </div>
+
+  <div class="category-filters" *ngIf="selectedCategory$ | async as selectedCategory">
+    <button *ngFor="let cat of (categories$ | async)"
+        [class.active]="cat === selectedCategory"
+        (click)="selectCategory(cat)">
+        {{ cat }}
+    </button>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card" *ngFor="let item of (filteredItems$ | async)">
+        <div class="card-content">
+          <h3>{{ item.name }}</h3>
+          <span class="category-badge">{{ item.category }}</span>
+          <p class="price">{{ item.price | currency }}</p>
+        </div>
+        <button class="btn btn-primary" style="width: 100%" (click)="addToCart(item)">Add to Order</button>
+    </div>
+  </div>
+</div>

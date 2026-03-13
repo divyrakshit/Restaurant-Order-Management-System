@@ -1,0 +1,70 @@
+<div class="order-container">
+  @if (orderPlaced) {
+    <div class="success-message">
+      <h2>Order Placed Successfully! 🎉</h2>
+      <p>Your order ID is: #{{ placedOrderId }}</p>
+      <button class="btn btn-primary" onclick="window.location.reload()">New Order</button>
+    </div>
+  }
+
+  @if (!orderPlaced) {
+    <div class="order-grid">
+      <ng-container *ngIf="cartItems$ | async as cartItems">
+        <div class="cart-section" *ngIf="cartItems.length > 0; else emptyCart">
+          <h2>Your Cart</h2>
+          <div class="cart-items">
+            @for (item of cartItems; track item.menuItemId) {
+              <div class="cart-item">
+                <div class="item-info">
+                  <h4>{{ item.menuItem?.name }}</h4>
+                  <p>{{ item.unitPrice | currency }} x {{ item.quantity }}</p>
+                </div>
+                <div class="item-total">
+                  <span>{{ (item.unitPrice || 0) * item.quantity | currency }}</span>
+                  <button class="btn-remove" (click)="removeItem(item.menuItemId)">✕</button>
+                </div>
+              </div>
+            }
+          </div> <!-- end cart-items -->
+
+          <div class="cart-summary">
+            <h3>Total: {{ (total$ | async) | currency }}</h3>
+          </div>
+        </div> <!-- end cart-section -->
+
+        <ng-template #emptyCart>
+          <div class="cart-section">
+            <h2>Your Cart</h2>
+            <div class="empty-cart">
+              <p>No items in your cart.</p>
+            </div>
+          </div>
+        </ng-template>
+
+        <div class="checkout-section">
+          <h2>Checkout Details</h2>
+          <form (ngSubmit)="placeOrder()" #checkoutForm="ngForm">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" class="form-control" id="name" name="name" [(ngModel)]="customerName" required placeholder="John Doe">
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" class="form-control" id="email" name="email" [(ngModel)]="customerEmail" required placeholder="john@example.com">
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" name="phone" [(ngModel)]="customerPhone" placeholder="+1 234 567 8900">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%">
+              Place Order
+            </button>
+          </form>
+        </div>
+      </ng-container>
+    </div>
+  }
+</div>
