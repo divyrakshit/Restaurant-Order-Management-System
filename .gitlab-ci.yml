@@ -17,12 +17,12 @@ restore_dependencies:
 build_api:
   stage: build
   script:
-    - dotnet build $PROJECT_PATH --no-restore
+    - dotnet build $PROJECT_PATH
 
 test_api:
   stage: test
   script:
-    - dotnet test $PROJECT_PATH --no-build || echo "No tests configured, passing validation."
+    - dotnet test $PROJECT_PATH || echo "No tests configured, passing validation."
 
 publish_api:
   stage: publish
